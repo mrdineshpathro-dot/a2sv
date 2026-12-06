@@ -1,0 +1,97 @@
+name: "A2SV TLS/SSL Security Gate"
+description: "Scan TLS endpoints with A2SV v2.0 and fail CI on new/high-severity TLS & certificate findings (SARIF + JSON)."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  targets:
+    description: "Space/comma-separated targets (host, URL, host:port)"
+    required: true
+  profile:
+    description: "Scan profile (quick, full, passive, pci-dss, nist-800-52r2, mozilla-modern)"
+    required: false
+    default: "quick"
+  ports:
+    description: "Comma-separated ports"
+    required: false
+    default: "443"
+  fail-on:
+    description: "Fail step on findings >= severity (critical, high, medium, low, info, none)"
+    required: false
+    default: "high"
+  baseline:
+    description: "Path to baseline A2SV JSON report (only new/escalated findings fail)"
+    required: false
+    default: ""
+  timeout:
+    description: "Per-connection timeout in seconds"
+    required: false
+    default: "6"
+  version:
+    description: "A2SV version specifier"
+    required: false
+    default: "a2sv[server]>=2.0.0"
+  upload-sarif:
+    description: "Set to 'true' to print SARIF path for github/codeql-action/upload-sarif"
+    required: false
+    default: "true"
+
+outputs:
+  sarif:
+    description: "Path to generated SARIF 2.1.0 report"
+    value: ${{ steps.run_scan.outputs.sarif }}
+  json:
+    description: "Path to generated JSON report"
+    value: ${{ steps.run_scan.outputs.json }}
+  grade-summary:
+    description: "Grade distribution JSON"
+    value: ${{ steps.run_scan.outputs.grades }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install A2SV
+      shell: bash
+      run: |
+        if [ -f "${{ github.action_path }}/../pyproject.toml" ]; then
+          pip install "${{ github.action_path }}/..[server]"
+        else
+          pip install "${{ inputs.version }}"
+        fi
+    - name: Run A2SV scan
+      id: run_scan
+      shell: bash
+      env:
+        A2SV_TARGETS: ${{ inputs.targets }}
+        A2SV_PROFILE: ${{ inputs.profile }}
+        A2SV_PORTS: ${{ inputs.ports }}
+        A2SV_FAIL_ON: ${{ inputs.fail-on }}
+        A2SV_BASELINE: ${{ inputs.baseline }}
+        A2SV_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        set -uo pipefail
+        mkdir -p a2sv-results
+        IFS=', ' read -r -a TARGET_ARR <<< "$A2SV_TARGETS"
+        ARGS=(scan "${TARGET_ARR[@]}" --ports "$A2SV_PORTS" --profile "$A2SV_PROFILE" --timeout "$A2SV_TIMEOUT" --no-store)
+        if [ -n "$A2SV_FAIL_ON" ] && [ "$A2SV_FAIL_ON" != "none" ]; then
+          ARGS+=(--fail-on "$A2SV_FAIL_ON")
+        fi
+        if [ -n "$A2SV_BASELINE" ] && [ -f "$A2SV_BASELINE" ]; then
+          ARGS+=(--baseline "$A2SV_BASELINE")
+        fi
+        set +e
+        a2sv "${ARGS[@]}" -o a2sv-results/report.json -o a2sv-results/report.sarif -o a2sv-results/report.md
+        RC=$?
+        set -e
+        echo "sarif=$PWD/a2sv-results/report.sarif" >> "$GITHUB_OUTPUT"
+        echo "json=$PWD/a2sv-results/report.json" >> "$GITHUB_OUTPUT"
+        GRADES=$(python3 -c "import json; print(json.dumps(json.load(open('a2sv-results/report.json'))['summary']['grade_distribution']))" 2>/dev/null || echo '{}')
+        echo "grades=$GRADES" >> "$GITHUB_OUTPUT"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -f a2sv-results/report.md ]; then
+          cat a2sv-results/report.md >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit $RC

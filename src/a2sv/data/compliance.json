@@ -1,0 +1,132 @@
+{
+  "PCI DSS 4.0": {
+    "description": "Payment Card Industry Data Security Standard v4.0 \u2014 strong cryptography for transmission of cardholder data",
+    "controls": [
+      {
+        "id": "4.2.1-proto",
+        "title": "Only TLS 1.2 or TLS 1.3 enabled (no SSLv2/SSLv3/TLS 1.0/TLS 1.1)",
+        "rule": "min_tls12"
+      },
+      {
+        "id": "4.2.1-cipher",
+        "title": "No NULL, EXPORT, anonymous, RC4, DES, or 3DES cipher suites",
+        "rule": "no_weak_ciphers"
+      },
+      {
+        "id": "4.2.1-cert",
+        "title": "Valid, unexpired certificate trusted by a known CA and matching hostname",
+        "rule": "valid_cert"
+      },
+      {
+        "id": "4.2.1-key",
+        "title": "RSA >= 2048 bits or ECDSA >= 224 bits; SHA-256+ signatures",
+        "rule": "strong_cert_key"
+      },
+      {
+        "id": "2.2.7-vuln",
+        "title": "No known exploitable TLS vulnerabilities (Heartbleed, CCS, POODLE, FREAK, Logjam, DROWN)",
+        "rule": "no_known_tls_cves"
+      }
+    ]
+  },
+  "NIST SP 800-52r2": {
+    "description": "NIST Guidelines for the Selection, Configuration, and Use of Transport Layer Security Implementations",
+    "controls": [
+      {
+        "id": "3.1.1",
+        "title": "TLS 1.2 required and TLS 1.3 supported; TLS 1.1 and below disabled",
+        "rule": "nist_protocols"
+      },
+      {
+        "id": "3.3.1",
+        "title": "Forward secrecy (DHE/ECDHE) and AEAD cipher suites preferred; no CBC/RC4/3DES/NULL/EXPORT",
+        "rule": "nist_ciphers"
+      },
+      {
+        "id": "3.2",
+        "title": "Server certificate RSA >= 2048 or ECDSA >= 256 with SHA-256+",
+        "rule": "strong_cert_key_256"
+      },
+      {
+        "id": "3.4",
+        "title": "Valid certificate chain and hostname verification",
+        "rule": "valid_cert"
+      },
+      {
+        "id": "3.5",
+        "title": "Secure renegotiation enabled and client-initiated renegotiation disabled",
+        "rule": "secure_reneg"
+      },
+      {
+        "id": "3.6",
+        "title": "TLS compression disabled (CRIME mitigation)",
+        "rule": "no_compression"
+      }
+    ]
+  },
+  "HIPAA": {
+    "description": "HIPAA Security Rule \u00a7164.312(e)(2)(ii) encryption safeguard alignment",
+    "controls": [
+      {
+        "id": "164.312-e",
+        "title": "TLS 1.2+ in transit with strong ciphers and valid certificate",
+        "rule": "hipaa_baseline"
+      }
+    ]
+  },
+  "SOC 2": {
+    "description": "AICPA Trust Services Criteria CC6.7 \u2014 transmission of confidential data",
+    "controls": [
+      {
+        "id": "CC6.7",
+        "title": "TLS 1.2+, no weak ciphers, valid certificate, no critical TLS CVEs",
+        "rule": "soc2_baseline"
+      }
+    ]
+  },
+  "Mozilla Modern": {
+    "description": "Mozilla Server Side TLS \u2014 Modern compatibility profile",
+    "controls": [
+      {
+        "id": "moz-modern-proto",
+        "title": "TLS 1.3 only",
+        "rule": "moz_modern_proto"
+      },
+      {
+        "id": "moz-modern-cipher",
+        "title": "Only TLS_AES_*_GCM / TLS_CHACHA20_POLY1305 suites",
+        "rule": "moz_modern_cipher"
+      },
+      {
+        "id": "moz-modern-hsts",
+        "title": "HSTS max-age >= 63072000 with includeSubDomains",
+        "rule": "hsts_modern"
+      }
+    ]
+  },
+  "Mozilla Intermediate": {
+    "description": "Mozilla Server Side TLS \u2014 Intermediate compatibility profile (recommended)",
+    "controls": [
+      {
+        "id": "moz-int-proto",
+        "title": "TLS 1.2 and TLS 1.3 only",
+        "rule": "min_tls12"
+      },
+      {
+        "id": "moz-int-cipher",
+        "title": "ECDHE AEAD suites prioritized; no CBC/3DES/RC4/static RSA",
+        "rule": "moz_intermediate_ciphers"
+      },
+      {
+        "id": "moz-int-cert",
+        "title": "Valid certificate with SHA-256+ and >= 2048-bit RSA / >= 256-bit ECDSA",
+        "rule": "valid_cert"
+      },
+      {
+        "id": "moz-int-hsts",
+        "title": "HSTS max-age >= 15552000 (6 months)",
+        "rule": "hsts_intermediate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# A2SV v2.0 example configuration.
+# Copy to ./a2sv.toml (auto-discovered), or pass with: a2sv scan --config deploy/a2sv.example.toml ...
+# Precedence: CLI flags > environment variables (A2SV_*) > this file > built-in defaults.
+
+profile = "full"               # quick | full | passive | pci-dss | nist-800-52r2 | mozilla-modern | aggressive
+concurrency = 50               # max concurrent endpoint scans
+# rate_limit = 25.0            # optional global handshakes/sec cap (CLI alias: rate)
+# per_host_rate = 5.0          # optional per-host handshakes/sec cap
+timeout = 6.0                  # seconds per connection
+retries = 1                    # transient network retries
+max_targets = 4096             # circuit breaker on expanded CIDR/range targets
+allow_private = true           # set false (or --no-private) to block RFC1918/loopback targets
+http_probe = true              # HTTP->HTTPS redirect, HSTS & mixed-content checks
+fetch_aia = false              # fetch missing intermediates via AIA URLs
+check_revocation = false       # live OCSP query when staple absent
+aggressive = false             # active probes require explicit opt-in
+
+# Plugin selection (IDs, v1.6 aliases, or "tag:<tag>"):
+# include = ["heartbleed", "robot", "tag:pki"]
+# exclude = ["http2_quic"]
+
+# Scope guard (CLI aliases allow_cidr / deny_cidr / no_private are also accepted):
+# allow_cidrs = ["10.0.0.0/8", "203.0.113.0/24"]
+# deny_cidrs = ["10.99.0.0/16"]
+
+# Compliance & remediation:
+compliance = ["PCI DSS 4.0", "NIST SP 800-52r2"]
+# server_type = "nginx"        # nginx | apache | haproxy | envoy | tomcat | iis | postfix | dovecot | aws_elb
+
+# CI / exit-code gating:
+fail_on = "none"               # critical | high | medium | low | info | none
+fail_on_incomplete = true      # exit 3 on Ctrl+C or when all targets fail (--no-fail-on-incomplete opts out)
+
+# Persistence, threat feed & alerting:
+database = ".a2sv/a2sv.db"
+epss_feed = ".a2sv/cve_feed.json"  # JSON dict or FIRST.org EPSS CSV (no-op if absent)
+alert_cooldown_minutes = 60
+# proxy = "http://proxy.corp:8080"
+# ca_bundle = "/etc/ssl/corp-root.pem"
+# webhooks = ["https://hooks.slack.com/services/T000/B000/XXX"]
+# webhook_secret = "replace-with-hmac-secret"

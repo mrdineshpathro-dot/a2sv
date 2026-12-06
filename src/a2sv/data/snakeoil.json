@@ -1,0 +1,14 @@
+{
+  "description": "Known default/snakeoil certificate fingerprints and weak-key heuristics",
+  "known_default_subjects": [
+    "CN=localhost",
+    "CN=snakeoil",
+    "CN=ubuntu",
+    "CN=debian",
+    "CN=Fortinet",
+    "CN=FortiGate"
+  ],
+  "debian_weak_key_cve": "CVE-2008-0166",
+  "debian_weak_key_note": "Debian/Ubuntu OpenSSL 0.9.8c-1..0.9.8g-9 (2006-2008) predictable PRNG keys have only 15-16 bits of entropy; check against openssh/debian-weak-keys or ssl-blacklist databases if modulus generated in that window.",
+  "default_spki_sha256": []
+}

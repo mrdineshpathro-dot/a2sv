@@ -1,0 +1,35 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Packaging / virtualenvs
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# A2SV runtime artifacts
+a2sv_output.txt
+*.a2sv.db
+.a2sv/
+evidence/
+reports/
+
+# Secrets / local config
+.env
+.env.*
+*.key
+*.pem.local
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

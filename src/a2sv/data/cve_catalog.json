@@ -1,0 +1,156 @@
+{
+  "CVE-2007-1858": {
+    "title": "Anonymous SSL/TLS Cipher Suites",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.012
+  },
+  "CVE-2009-3555": {
+    "title": "TLS Renegotiation Prefix Injection (MOJOIN)",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.021
+  },
+  "CVE-2011-1473": {
+    "title": "OpenSSL Client-Initiated Renegotiation DoS",
+    "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "cvss40": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.045
+  },
+  "CVE-2011-3389": {
+    "title": "BEAST \u2014 TLS 1.0 CBC Chosen-Plaintext Attack",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.018
+  },
+  "CVE-2012-4929": {
+    "title": "CRIME \u2014 TLS/SPDY Compression Information Leak",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.009
+  },
+  "CVE-2013-0169": {
+    "title": "Lucky 13 \u2014 TLS CBC Padding Timing Side-Channel",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.014
+  },
+  "CVE-2014-0160": {
+    "title": "OpenSSL Heartbleed Memory Disclosure",
+    "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": true,
+    "epss": 0.944
+  },
+  "CVE-2014-0224": {
+    "title": "OpenSSL ChangeCipherSpec Injection (Early CCS)",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    "kev": true,
+    "epss": 0.962
+  },
+  "CVE-2014-3566": {
+    "title": "POODLE \u2014 SSLv3 CBC Padding Oracle",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.931
+  },
+  "CVE-2014-8730": {
+    "title": "TLS POODLE \u2014 Non-Standard CBC Padding Acceptance",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.041
+  },
+  "CVE-2015-0204": {
+    "title": "FREAK \u2014 RSA_EXPORT Downgrade",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.089
+  },
+  "CVE-2015-4000": {
+    "title": "Logjam \u2014 Weak Diffie-Hellman Export/512-1024-bit DHE",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.071
+  },
+  "CVE-2015-7575": {
+    "title": "SLOTH \u2014 MD5 Signature Transcript Collision",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.008
+  },
+  "CVE-2016-0800": {
+    "title": "DROWN \u2014 Cross-Protocol SSLv2 RSA Bleichenbacher",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.082
+  },
+  "CVE-2016-2183": {
+    "title": "SWEET32 \u2014 64-bit Block Cipher Birthday Attack",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.325
+  },
+  "CVE-2016-6304": {
+    "title": "OpenSSL OCSP Status Request Extension Unbounded Memory Growth",
+    "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "cvss40": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.038
+  },
+  "CVE-2016-9244": {
+    "title": "Ticketbleed \u2014 F5 BIG-IP Session Ticket Memory Disclosure",
+    "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.046
+  },
+  "CVE-2017-15361": {
+    "title": "ROCA \u2014 Infineon RSA Key Generation Flaw",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.037
+  },
+  "CVE-2017-13098": {
+    "title": "ROBOT \u2014 RSA PKCS#1 v1.5 Bleichenbacher Oracle",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.059
+  },
+  "CVE-2020-1968": {
+    "title": "Raccoon Attack \u2014 DH(E) Shared Secret Timing/Reuse",
+    "cvss31": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cvss40": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.011
+  },
+  "CVE-2021-3449": {
+    "title": "OpenSSL TLS 1.2 Renegotiation ClientHello NULL Pointer DoS",
+    "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "cvss40": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.912
+  },
+  "CVE-2021-3711": {
+    "title": "OpenSSL SM2 Decryption Buffer Overflow",
+    "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvss40": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    "kev": false,
+    "epss": 0.027
+  }
+}
