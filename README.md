@@ -103,6 +103,5 @@ The answer is very slow because it's a project that I could't careful about.
 ## 5. Donate
 
 ## 6. Screen shot
-<img src="https://cloud.githubusercontent.com/assets/13212227/26360322/c67cc642-4012-11e7-9db3-31f25a94222d.png">
 <img src="https://cloud.githubusercontent.com/assets/13212227/26360319/c6381718-4012-11e7-895f-87e5f42a8269.png">
 
