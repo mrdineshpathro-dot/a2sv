@@ -505,7 +505,7 @@ jobs:
           baseline: .github/a2sv-baseline.json        # optional: fail only on regressions
       - name: Upload SARIF to GitHub Code Scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: ${{ steps.a2sv.outputs.sarif }}
 ```
