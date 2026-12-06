@@ -1,0 +1,97 @@
+name: a2sv-platform
+
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        EXTRAS: server
+    image: a2sv:2.0.0
+    command: ["serve", "--host", "0.0.0.0", "--port", "8080", "--db", "/data/a2sv.db"]
+    ports:
+      - "8080:8080"
+    environment:
+      # Set a strong token in production (or omit to print a one-time bootstrap token in logs).
+      A2SV_ADMIN_TOKEN: ${A2SV_ADMIN_TOKEN:-}
+      A2SV_WEBHOOK: ${A2SV_WEBHOOK:-}
+      A2SV_WEBHOOK_SECRET: ${A2SV_WEBHOOK_SECRET:-}
+      A2SV_OIDC_JWKS_URL: ${A2SV_OIDC_JWKS_URL:-}
+      A2SV_OIDC_ISSUER: ${A2SV_OIDC_ISSUER:-}
+      A2SV_OIDC_AUDIENCE: ${A2SV_OIDC_AUDIENCE:-}
+    volumes:
+      - a2sv-data:/data
+    networks:
+      - default
+      - lab-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  agent:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        EXTRAS: server
+    image: a2sv:2.0.0
+    profiles: ["agent"]
+    command:
+      - agent
+      - --server
+      - http://server:8080
+      - --token
+      - ${A2SV_AGENT_TOKEN:?Set A2SV_AGENT_TOKEN created with role=agent}
+      - --name
+      - internal-agent-1
+    depends_on:
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - default
+      - internal-vpc
+
+  lab:
+    build:
+      context: ..
+      dockerfile: deploy/lab/Dockerfile
+    image: a2sv-lab:2.0.0
+    profiles: ["lab"]
+    # Isolated vulnerable TLS endpoints for testing detection accuracy — NEVER expose publicly.
+    # `lab-net` has `internal: true` (no outbound internet and no host port publishing).
+    expose:
+      - "8000"  # Health + JSON endpoint catalog
+      - "2525"  # SMTP STARTTLS emulator (legacy TLS 1.0+)
+      - "8443"  # Heartbleed (vulnerable)
+      - "9443"  # Heartbleed (patched)
+      - "8444"  # Early-CCS (vulnerable)
+      - "9444"  # Early-CCS (patched)
+      - "8445"  # SSLv3 POODLE
+      - "8446"  # FREAK + LOGJAM + SWEET32 + Anonymous DH + CRIME (shares cert with 8447)
+      - "8447"  # SSLv2 DROWN (+ cross-host key reuse with 8446)
+      - "8448"  # Modern TLS 1.2/1.3 HTTPS control (HSTS + AEAD + ALPN)
+      - "8449"  # Expired certificate
+      - "8450"  # Wrong-hostname certificate
+      - "8451"  # RSA-1024 weak key
+      - "8452"  # ROBOT strong Bleichenbacher oracle
+      - "8453"  # ROBOT uniform rejection (patched)
+      - "8454"  # Ticketbleed
+      - "8455"  # Insecure renegotiation + Sloth
+      - "8456"  # TLS 1.3 missing downgrade sentinel + 0-RTT
+      - "8457"  # Raccoon (reused static DH public value)
+      - "9445"  # Patched TLS 1.2 control
+    networks:
+      - lab-net
+
+volumes:
+  a2sv-data:
+
+networks:
+  internal-vpc:
+    internal: true
+  lab-net:
+    internal: true

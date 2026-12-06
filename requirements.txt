@@ -1,2 +1,5 @@
-argparse
-netaddr
+# A2SV v2.0 — install the package with all core dependencies:
+#   pip install .
+# With REST API + Web Dashboard + Scheduler:
+#   pip install ".[server]"
+.[server]
