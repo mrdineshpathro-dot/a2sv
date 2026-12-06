@@ -13,6 +13,10 @@
 **37 TLS/PKI check plugins** · **13 report formats + CycloneDX CBOM + audit evidence** · **CVSS 3.1/4.0 + EPSS + CISA KEV** ·
 **PCI DSS 4.0 / NIST 800-52r2 / HIPAA / SOC 2 / Mozilla** · **FastAPI + RBAC/OIDC + Web Dashboard + Distributed Agents** · **Drop-in v1.6 CLI compatibility**
 
+[![GitHub — @mrdineshpathro](https://img.shields.io/badge/GitHub-%40mrdineshpathro-181717?logo=github&logoColor=white)](https://github.com/mrdineshpathro)
+[![Instagram — @mr_dineshpatro](https://img.shields.io/badge/Instagram-%40mr__dineshpatro-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/mr_dineshpatro)
+[![Buy Me a Coffee — mrdineshpathro](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20A2SV-FFDD00?logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/mrdineshpathro)
+
 </div>
 
 ---
@@ -44,6 +48,7 @@
 - [🛡️ Safety & Scope Guard](#️-safety--scope-guard)
 - [✅ Testing & Quality](#-testing--quality)
 - [🤝 Contributing & License](#-contributing--license)
+- [👤 Maintainer & Support](#-maintainer--support)
 
 ---
 
@@ -709,9 +714,24 @@ python -m build && twine check dist/*
 2. Create a feature branch, add a plugin or fix **with both positive and negative tests**.
 3. Ensure Ruff, mypy, and pytest pass before opening a PR against `main`.
 
-Released under the [MIT License](LICENSE). Originally created by **hahwul**; v2.0 modernization maintained by the A2SV contributors.
+Released under the [MIT License](LICENSE). Originally created by **hahwul**; v2.0 modernization maintained by **Dinesh Pathro** ([@mrdineshpathro](https://github.com/mrdineshpathro)) and the A2SV contributors.
+
+---
+
+## 👤 Maintainer & Support
+
+A2SV v2.0 is built and maintained by **Dinesh Pathro**. Follow development, connect, or fuel future TLS/PQC research & plugins:
 
 <div align="center">
+
+| 🐙 GitHub | 📸 Instagram | ☕ Buy Me a Coffee |
+|:---:|:---:|:---:|
+| [**@mrdineshpathro**](https://github.com/mrdineshpathro) | [**@mr_dineshpatro**](https://www.instagram.com/mr_dineshpatro) | [**buymeacoffee.com/mrdineshpathro**](https://buymeacoffee.com/mrdineshpathro) |
+| Projects, issues & contributions | Updates & behind the scenes | Support ongoing development 💛 |
+
+<a href="https://buymeacoffee.com/mrdineshpathro"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" /></a>
+<a href="https://github.com/mrdineshpathro"><img src="https://img.shields.io/badge/Follow%20on%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub" /></a>
+<a href="https://www.instagram.com/mr_dineshpatro"><img src="https://img.shields.io/badge/Follow%20on%20Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Follow on Instagram" /></a>
 
 **🔐 Stay encrypted. Stay compliant. Stay quantum-ready. 🚀**
 
